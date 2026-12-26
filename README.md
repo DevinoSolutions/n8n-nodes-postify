@@ -1,6 +1,6 @@
 # n8n-nodes-postify
 
-This is an n8n community node for [Postify](https://usepostify.com), the social media scheduler by Devino Solutions. It lets you draft and schedule posts to your connected social accounts (LinkedIn, Instagram, X, Facebook, TikTok, Threads, YouTube, Pinterest, Bluesky and more) from your n8n workflows, upload images and videos to the media library, read your workspace analytics, and start workflows when a post publishes or fails, or when a channel connects or needs reconnecting.
+This is an n8n community node for [Postify](https://usepostify.com), the social media scheduler by Devino Solutions. It lets you draft and schedule posts to your connected social accounts (Instagram, TikTok, YouTube, LinkedIn, Facebook, Bluesky, Pinterest, Mastodon, Telegram and Discord) from your n8n workflows, upload images and videos to the media library, read your workspace analytics, and start workflows when a post publishes or fails, or when a channel connects or needs reconnecting.
 
 [n8n](https://n8n.io/) is a [fair-code licensed](https://docs.n8n.io/sustainable-use-license/) workflow automation platform.
 
@@ -12,7 +12,6 @@ This is an n8n community node for [Postify](https://usepostify.com), the social 
 - [Use as an AI Agent tool](#use-as-an-ai-agent-tool)
 - [Compatibility](#compatibility)
 - [Development](#development)
-- [Publishing (owner step)](#publishing-owner-step)
 - [Resources](#resources)
 
 ## Installation
@@ -150,15 +149,6 @@ npm run dev      # starts a local n8n with the node loaded
 ```
 
 The tests never touch the network: every Postify response is a canned answer, and each test checks the exact request the node sends.
-
-## Publishing (owner step)
-
-The package is built and tested but not published. These steps remain, and each needs the owner:
-
-1. **Public GitHub repository** `DevinoSolutions/n8n-nodes-postify` (MIT), matching `repository` in `package.json`. The repository is private until then; n8n checks that the npm package links to a real public repository.
-2. **npm token**: for the first release only, a short-lived granular npm token with publish rights, stored as the `NPM_TOKEN` repository secret. npm cannot attach a trusted publisher to a package that does not exist yet.
-3. **Provenance publish**: push a version tag (for example `0.1.0`); `.github/workflows/publish.yml` publishes with an npm provenance statement, which n8n requires for verified nodes since May 1, 2026. Then configure npm Trusted Publishing for `publish.yml`, delete the `NPM_TOKEN` secret and revoke the token.
-4. **n8n verification**: submit the published package in the [n8n Creator Portal](https://creators.n8n.io/nodes) so it becomes installable from the nodes panel and on n8n Cloud.
 
 ## Resources
 
